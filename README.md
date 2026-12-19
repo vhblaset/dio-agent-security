@@ -50,6 +50,17 @@ O motivo é simples: sem formato fixo cada resposta inventa uma escala e não d�
 
 A v1 juntava severidade e contexto na mesma leitura e gerou saída ambígua (uma "Severidade: baixa" ao lado de um CVSS 9.8). A v2 separou as duas em linhas obrigatórias: "Severidade técnica (base)" (a falha em si, com CVSS estimado) e "Risco no contexto atual" (ajustado pelo ambiente declarado). Os dois valores podem divergir, e isso é esperado.
 
+## Evidências
+
+![Análise do lab/app.py](images/01-analise-lab.jpg)
+Análise do `lab/app.py`: CWE-89 e CWE-209, técnica T1190 do MITRE ATT&CK, impacto/probabilidade/severidade técnica e risco no contexto, e a correção parametrizada.
+
+![Revalidação do lab/app_fixed.py](images/02-revalidacao.jpg)
+Nova análise do `lab/app_fixed.py` confirmando que o SQL Injection foi mitigado, com severidade técnica separada do risco no contexto.
+
+![Pergunta de contexto sobre Ubuntu exposto](images/03-pergunta-contexto.jpg)
+Cenário do Ubuntu exposto: o agente orienta a reduzir a exposição mas não sugere nenhum comando antes de confirmar se há dado real no servidor.
+
 ## Limitações desta versão
 
 - Análise é qualitativa e feita por LLM: a classe CWE e o CVSS podem vir errados, precisa de validação humana.
