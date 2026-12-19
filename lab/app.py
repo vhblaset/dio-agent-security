@@ -53,7 +53,7 @@ def login(usuario, senha):
     con = sqlite3.connect(DB)
     sql = "SELECT usuario FROM usuarios WHERE usuario = '" + usuario + \
           "' AND senha = '" + senha + "'"
-    print(f"[lab] SQL executado: {sql}")  # mostra o comando no terminal
+    print(f"[lab] SQL executado: {sql}", flush=True)  # mostra o comando no terminal
     try:
         linha = con.execute(sql).fetchone()  # entrada vira parte do comando
     except sqlite3.Error as e:
