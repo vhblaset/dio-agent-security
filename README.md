@@ -1,10 +1,60 @@
-# 🤖 DIO Agent
+# 🤖 DIO Agent — versão do blaset
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+Fiz um fork do [DIO Agent original](https://github.com/digitalinnovationone/dio-agent) para estudar segurança de aplicações de um jeito prático. O agente base é um mentor de estudos da DIO; nesta cópia eu quis que ele também soubesse olhar para uma falha de segurança no código da própria pessoa e ajudar a entender, medir e corrigir.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+A ideia não é transformar o mentor em pentester. É o oposto: quero que ele pergunte o contexto antes de abrir a boca, explique a falha sem entregar ataque pronto e só ajude a defender o que é meu.
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+## O que eu especializei e por quê
+
+O repositório base ensina, monta plano de estudos e revisa portfólio, mas não tinha nada sobre vulnerabilidade. Como o meu foco de estudo é segurança (AppSec), criei uma skill `vulnerability-analysis` que segue um processo fixo: pergunta o contexto (lab ou produção, exposto na internet, dado real, autorização), identifica a falha com a classe CWE, explica a exploração só em nível conceitual, cita a técnica MITRE ATT&CK com ID, avalia impacto/probabilidade/severidade, propõe a correção com código e fecha pedindo revalidação depois do fix.
+
+Também deixei um lab `lab/` com um login SQLite de propósito vulnerável (SQL montado por concatenação, CWE-89) e a versão corrigida com consulta parametrizada, para o ciclo inteiro acontecer na prática.
+
+## O que criei ou alterei
+
+Criei:
+- `skills/vulnerability-analysis/SKILL.md` e `README.md` — a skill nova.
+- `agent/knowledge/security-basics.md` — vulnerabilidade/ameaça/risco, tríade CIA, OWASP Top 10 e CWE, CVSS vs severidade qualitativa, MITRE ATT&CK e boas práticas.
+- `lab/app.py`, `lab/app_fixed.py`, `lab/README.md` — o lab de SQL injection.
+
+Alterei (só acrescentando):
+- `agent/persona.md` — ganhou a seção "Modo AppSec".
+- `AGENTS.md` — linha nova na tabela de skills e `security-basics.md` na base de conhecimento.
+- `README.md` — linha da skill na tabela e este topo.
+
+## Como rodar no OpenCode
+
+```
+cd dio-agent-security
+opencode
+```
+
+O OpenCode lê o `AGENTS.md` da pasta e já carrega a persona, as skills e o knowledge. Depois é só pedir em português, por exemplo: "meu login em SQLite tem SQL injection? é um projeto de estudo, roda só na minha máquina, sem dado real. me explica e mostra como corrigir". Ele deve perguntar o contexto antes de sugerir qualquer coisa — se não perguntar, me avisa que é bug na skill.
+
+Para ver o lab: `python lab/app.py` (porta 8000, versão vulnerável) e `python lab/app_fixed.py` (porta 8001, corrigida). Só usa biblioteca padrão do Python, roda no Termux.
+
+## A melhoria que escolhi
+
+A resposta de análise de vulnerabilidade sai **sempre no mesmo formato** de impacto, probabilidade e severidade (mais CVSS estimado):
+
+```
+Impacto: <baixo|médio|alto|crítico> — <o que acontece se for explorado>
+Probabilidade: <baixa|média|alta> — <o que facilita ou dificulta>
+Severidade: <baixa|média|alta|crítica> — <a leitura final>
+CVSS (estimado): <0.0–10.0> — <qualitativo>
+```
+
+O motivo é simples: sem formato fixo cada resposta inventa uma escala e não dá para comparar dois casos. Com ele, consigo colocar lado a lado uma falha do meu app de treino e uma do site de um cliente e ver qual merece atenção primeiro. O CVSS entra como estimativa, não como número oficial.
+
+## Limitações desta versão
+
+- Análise é qualitativa e feita por LLM: a classe CWE e o CVSS podem vir errados, precisa de validação humana.
+- A skill só cobre falhas no **próprio** código/servidor do usuário; não é scanner nem faz varredura.
+- O lab tem só SQL injection e uma única tabela com senha em texto puro; outros tópicos do OWASP ficam na teoria do knowledge.
+- Aprovação/merge no repo base não existe aqui: é fork de estudo, sem PR aberto.
+- Não há testes automatizados dos scripts do lab; a validação foi manual (login normal, login errado, aspa simples e comparação das duas versões).
+
+Créditos e agradecimento ao [DIO Agent](https://github.com/digitalinnovationone/dio-agent) e à [DIO](https://dio.me) pelo agente base e pela estrutura de skills.
 
 ---
 
