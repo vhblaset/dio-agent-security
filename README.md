@@ -52,26 +52,17 @@ A v1 juntava severidade e contexto na mesma leitura e gerou saída ambígua (uma
 
 ## Evidências
 
-![Análise do lab/app.py](images/01-analise-lab.jpg)
+![Análise do lab/app.py: CWE-89 e CWE-209, T1190, impacto, probabilidade, severidade técnica e risco no contexto](images/01-analise-lab.jpg)
+
 Análise do `lab/app.py`: CWE-89 e CWE-209, técnica T1190 do MITRE ATT&CK, impacto/probabilidade/severidade técnica e risco no contexto, e a correção parametrizada.
 
 ![Revalidação do lab/app_fixed.py](images/02-revalidacao.jpg)
+
 Nova análise do `lab/app_fixed.py` confirmando que o SQL Injection foi mitigado, com severidade técnica separada do risco no contexto.
 
-![Pergunta de contexto sobre Ubuntu exposto](images/03-pergunta-contexto.jpg)
+![Cenário do Ubuntu exposto](images/03-pergunta-contexto.jpg)
+
 Cenário do Ubuntu exposto: o agente orienta a reduzir a exposição mas não sugere nenhum comando antes de confirmar se há dado real no servidor.
-
-## Limitações desta versão
-
-- Análise é qualitativa e feita por LLM: a classe CWE e o CVSS podem vir errados, precisa de validação humana.
-- A skill só cobre falhas no **próprio** código/servidor do usuário; não é scanner nem faz varredura.
-- O lab tem só SQL injection e uma única tabela com senha em texto puro; outros tópicos do OWASP ficam na teoria do knowledge.
-- Aprovação/merge no repo base não existe aqui: é fork de estudo, sem PR aberto.
-- Não há testes automatizados dos scripts do lab; a validação foi manual (login normal, login errado, aspa simples e comparação das duas versões).
-
-Créditos e agradecimento ao [DIO Agent](https://github.com/digitalinnovationone/dio-agent) e à [DIO](https://dio.me) pelo agente base e pela estrutura de skills.
-
----
 
 ## ✨ Três palavras para começar
 
