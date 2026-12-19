@@ -6,7 +6,7 @@ A ideia não é transformar o mentor em pentester. É o oposto: quero que ele pe
 
 ## O que eu especializei e por quê
 
-O repositório base ensina, monta plano de estudos e revisa portfólio, mas não tinha nada sobre vulnerabilidade. Como o meu foco de estudo é segurança (AppSec), criei uma skill `vulnerability-analysis` que segue um processo fixo: pergunta o contexto (lab ou produção, exposto na internet, dado real, autorização), identifica a falha com a classe CWE, explica a exploração só em nível conceitual, cita a técnica MITRE ATT&CK com ID, avalia impacto/probabilidade/severidade, propõe a correção com código e fecha pedindo revalidação depois do fix.
+O repositório base ensina, monta plano de estudos e revisa portfólio, mas não tinha nada sobre vulnerabilidade. Como o meu foco de estudo é segurança (AppSec), criei uma skill `vulnerability-analysis` que segue um processo fixo: pergunta o contexto (lab ou produção, exposto na internet, dado real, autorização), identifica a falha com a classe CWE, explica a exploração só em nível conceitual, cita a técnica MITRE ATT&CK com ID, avalia impacto e probabilidade, separa a severidade técnica (base) do risco no contexto atual, propõe a correção com código e fecha pedindo revalidação depois do fix.
 
 Também deixei um lab `lab/` com um login SQLite de propósito vulnerável (SQL montado por concatenação, CWE-89) e a versão corrigida com consulta parametrizada, para o ciclo inteiro acontecer na prática.
 
@@ -35,16 +35,20 @@ Para ver o lab: `python lab/app.py` (porta 8000, versão vulnerável) e `python 
 
 ## A melhoria que escolhi
 
-A resposta de análise de vulnerabilidade sai **sempre no mesmo formato** de impacto, probabilidade e severidade (mais CVSS estimado):
+A resposta de análise de vulnerabilidade sai **sempre no mesmo formato**, que separa a gravidade da falha do risco no ambiente declarado:
 
 ```
 Impacto: <baixo|médio|alto|crítico> — <o que acontece se for explorado>
 Probabilidade: <baixa|média|alta> — <o que facilita ou dificulta>
-Severidade: <baixa|média|alta|crítica> — <a leitura final>
-CVSS (estimado): <0.0–10.0> — <qualitativo>
+Severidade técnica (base): <baixa|média|alta|crítica> (CVSS estimado: <0.0–10.0>, quando der) — <gravidade da falha em si>
+Risco no contexto atual: <baixo|médio|alto|crítico> — <frase justificando pelo ambiente declarado>
 ```
 
-O motivo é simples: sem formato fixo cada resposta inventa uma escala e não dá para comparar dois casos. Com ele, consigo colocar lado a lado uma falha do meu app de treino e uma do site de um cliente e ver qual merece atenção primeiro. O CVSS entra como estimativa, não como número oficial.
+O motivo é simples: sem formato fixo cada resposta inventa uma escala e não dá para comparar dois casos. Com ele, consigo colocar lado a lado a severidade técnica de uma falha e o risco dela no meu contexto. Os dois números podem divergir — por exemplo, severidade técnica alta (CVSS 9.8) e risco baixo num lab local — e isso é esperado. O CVSS entra como estimativa, não como número oficial.
+
+## Iteração da skill
+
+A v1 juntava severidade e contexto na mesma leitura e gerou saída ambígua (uma "Severidade: baixa" ao lado de um CVSS 9.8). A v2 separou as duas em linhas obrigatórias: "Severidade técnica (base)" (a falha em si, com CVSS estimado) e "Risco no contexto atual" (ajustado pelo ambiente declarado). Os dois valores podem divergir, e isso é esperado.
 
 ## Limitações desta versão
 
